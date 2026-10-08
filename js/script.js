@@ -88,7 +88,6 @@ const musicDisc = document.getElementById("musicDisc");
 
 const songTitle = document.getElementById("songTitle");
 const songDescription = document.getElementById("songDescription");
-const songSource = document.getElementById("songSource");
 const songNumber = document.getElementById("songNumber");
 
 const previousSong = document.getElementById("previousSong");
@@ -98,12 +97,12 @@ const songs = [
     {
         title: "Birthday Song for Sandra 💖",
         description: "A special song just for you...",
-        file: "music/birthday-song.mp3"
+        file: "./music/birthday-song.mp3"
     },
     {
         title: "Another Special Song ✨",
         description: "A beautiful soundtrack for your special day.",
-        file: "music/birthday-song-2.mp3"
+        file: "./music/birthday-song-2.mp3"
     }
 ];
 
@@ -113,30 +112,38 @@ function loadSong(index) {
     currentSong = index;
 
     birthdayMusic.pause();
-
-    songSource.src = songs[currentSong].file;
+    birthdayMusic.src = songs[currentSong].file;
+    birthdayMusic.load();
 
     songTitle.textContent = songs[currentSong].title;
     songDescription.textContent = songs[currentSong].description;
     songNumber.textContent = `Song ${currentSong + 1} of ${songs.length}`;
 
-    birthdayMusic.load();
-
     musicButton.textContent = "▶ Play Music";
     musicDisc.classList.remove("playing");
 }
 
-musicButton.addEventListener("click", function () {
-    if (birthdayMusic.paused) {
-        birthdayMusic.play();
+musicButton.addEventListener("click", async function () {
+    try {
+        if (birthdayMusic.paused) {
+            await birthdayMusic.play();
 
-        musicButton.textContent = "⏸ Pause Music";
-        musicDisc.classList.add("playing");
-    } else {
-        birthdayMusic.pause();
+            musicButton.textContent = "⏸ Pause Music";
+            musicDisc.classList.add("playing");
+        } else {
+            birthdayMusic.pause();
 
-        musicButton.textContent = "▶ Play Music";
-        musicDisc.classList.remove("playing");
+            musicButton.textContent = "▶ Play Music";
+            musicDisc.classList.remove("playing");
+        }
+    } catch (error) {
+        console.error("Music error:", error);
+
+        musicButton.textContent = "⚠️ Music unavailable";
+
+        alert(
+            "The song could not be played. Please check that the MP3 file is available on GitHub Pages."
+        );
     }
 });
 
@@ -169,15 +176,21 @@ birthdayMusic.addEventListener("ended", function () {
 
     loadSong(currentSong);
 
-    birthdayMusic.play();
+    birthdayMusic.play()
+        .then(() => {
+            musicButton.textContent = "⏸ Pause Music";
+            musicDisc.classList.add("playing");
+        })
+        .catch(error => {
+            console.error("Auto-play error:", error);
+        });
+});
 
-    musicButton.textContent = "⏸ Pause Music";
-    musicDisc.classList.add("playing");
+birthdayMusic.addEventListener("error", function () {
+    console.error("Could not load:", songs[currentSong].file);
 });
 
 loadSong(0);
-
-
 // ========================================
 // BIRTHDAY GIFT SURPRISE
 // ========================================
