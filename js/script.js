@@ -97,12 +97,12 @@ const songs = [
     {
         title: "Birthday Song for Sandra 💖",
         description: "A special song just for you...",
-        file: "./music/birthday-song.mp3"
+        file: "./music/Rhythm(256k).mp3"
     },
     {
         title: "Another Special Song ✨",
         description: "A beautiful soundtrack for your special day.",
-        file: "./music/birthday-song-2.mp3"
+        file: "./music/Wind Warning.mp3"
     }
 ];
 

@@ -526,12 +526,6 @@ button:hover {
 }
 
 
-
-
-/* ========================================
-   MUSIC SECTION
-======================================== */
-
 .music-section {
     min-height: 80vh;
 
@@ -651,15 +645,6 @@ button:hover {
 
 }
 
-
-
-
-
-
-
-/* ========================================
-   SURPRISE SECTION
-======================================== */
 
 .surprise-section {
     min-height: 100vh;
@@ -875,10 +860,6 @@ button:hover {
 
 
 
-/* ========================================
-   LETTER SECTION
-======================================== */
-
 .letter-section {
     min-height: 100vh;
 
@@ -1062,13 +1043,6 @@ button:hover {
     }
 
 }
-
-
-
-/* ========================================
-   NAVIGATION BAR
-======================================== */
-
 html {
     scroll-behavior: smooth;
     scroll-padding-top: 85px;
